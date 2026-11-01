@@ -1,4 +1,4 @@
-const V='takeaways-v5';
+const V='takeaways-v6';
 const CORE=['./','index.html','southern-asia.html','yummy-house.html','rush-inn.html','mandarin.html','simple.html','la-gusto.html','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
